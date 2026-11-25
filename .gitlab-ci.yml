@@ -1,13 +1,16 @@
 pages:
   image:
-      name: ghcr.io/gohugoio/hugo:v0.158.0
-      entrypoint: [""]
+    name: ghcr.io/gohugoio/hugo:v0.158.0
+    entrypoint: [""]
   variables:
-      GIT_SUBMODULE_STRATEGY: recursive
+    GIT_SUBMODULE_STRATEGY: recursive
+  before_script:
+    - git config --global --add safe.directory /builds/a1s0/changeblog
   script:
-  - hugo --minify
+    - hugo --minify
   artifacts:
     paths:
-    - public
+      - public
   only:
-  - main
+    - main
+  
