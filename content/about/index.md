@@ -1,7 +1,7 @@
 ---
 title: "Hello World"
 subtitle: "main.see"
-date: 2021-06-09160:20:57-07:00
+date: 2021-06-09T06:20:57-07:00
 draft: false
 aliases: [ "/posts/about", "/about", "/hello-world" ]
 ---
