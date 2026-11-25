@@ -81,7 +81,7 @@ unsafe= true
     # To change the background image on the homepage banner, replace 'banner.jpg' in
     # the 'static/img' folder.
      title = "Hello World"
-     subtitle = "As a software/data engineer with diverse industry experience (advertising, robotics, and more), I have a passion for gathering/analyzing data to optimize systems. I have developed data products that generated an average monthly recurring revenue of $53K and built a mobile SDK with a complementary RoR/Golang API backend that reached an install base of over 50 million iOS/Android devices."
+     subtitle = "Hands-on Software Engineer with 10+ years of experience specializing in real-time computer vision, perception systems, multi-sensor fusion, and low-latency edge-to-cloud architectures. Proven track record of prototyping, optimizing, and deploying vision and machine learning (ML) pipelines on resource-constrained hardware, alongside high-throughput systems supporting 75M+ daily telemetry events. Experienced collaborating across hardware, software, and ML teams to take sensor-driven systems from rapid prototype to scalable production."
      buttonText = "Read This For More"
      url = "about"
 
