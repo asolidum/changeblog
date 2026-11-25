@@ -11,7 +11,7 @@
     <script src="{{ "js/main.js"| absURL }}"></script>
 
     {{ if hugo.IsProduction }}
-        {{ template "_internal/google_analytics_async.html" . }}
+        {{ partial "_internal/google_analytics_async.html" . }}
     {{ end }}
     
     {{ range .Site.Params.custom_js }}

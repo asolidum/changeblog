@@ -1,5 +1,5 @@
 baseURL = "https://alansolidum.com"
-languageCode = "en-us"
+locale = "en-us"
 title = "CHANGEBLOG by Alan Solidum"
 theme = "forty"
 
@@ -9,7 +9,9 @@ enableGitInfo = true
 googleAnalytics = "UA-5768774-6"
 
 # Enter your disqus shortname to enable comments
-disqusShortname = ""
+[services]
+  [services.disqus]
+    shortname = ""
 
 enableEmoji = true
 

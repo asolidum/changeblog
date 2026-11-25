@@ -30,7 +30,7 @@
                         </div>
                     </section>
             {{ "<!-- Disqus Inject -->" | safeHTML }}
-                {{ if .Site.DisqusShortname }}
+                {{ if .Site.Config.Services.Disqus.Shortname }}
                   {{ partial "disqus.html" . }}
                 {{ end }}
             </div>
