@@ -1,11 +1,11 @@
-image: monachus/hugo
-
-variables:
-  GIT_SUBMODULE_STRATEGY: recursive
-
 pages:
+  image:
+      name: ghcr.io/gohugoio/hugo:v0.158.0
+      entrypoint: [""]
+  variables:
+      GIT_SUBMODULE_STRATEGY: recursive
   script:
-  - hugo
+  - hugo --minify
   artifacts:
     paths:
     - public
