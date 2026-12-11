@@ -35,8 +35,7 @@ unsafe= true
 
   # Provide your metadata here.
   name = "Alan Solidum"
-  description = "Alan Solidum designed a mobile SDK with complementary Ruby on Rails/Golang API backend that integrated into 100+ apps (parking, dating, travel, etc)"
-
+  description = "I build real-time computer vision & perception systems, edge-to-cloud."
   # Enter your code to enable Google tracking
   googleOptimize = "OPT-M9N3CHM"
   googleTagManager = "GTM-MGZHSC"
@@ -81,7 +80,7 @@ unsafe= true
     # To change the background image on the homepage banner, replace 'banner.jpg' in
     # the 'static/img' folder.
      title = "Hello World"
-     subtitle = "Hands-on Software Engineer with 10+ years of experience specializing in real-time computer vision, perception systems, multi-sensor fusion, and low-latency edge-to-cloud architectures. Proven track record of prototyping, optimizing, and deploying vision and machine learning (ML) pipelines on resource-constrained hardware, alongside high-throughput systems supporting 75M+ daily telemetry events. Experienced collaborating across hardware, software, and ML teams to take sensor-driven systems from rapid prototype to scalable production."
+     subtitle = "Hands-on Software Engineer with 10+ years building real-time computer vision, perception, and multi-sensor fusion systems across edge hardware and scalable cloud backends. Experienced in partnering with cross-functional teams to rapidly move prototypes to production."
      buttonText = "Read This For More"
      url = "about"
 
