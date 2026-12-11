@@ -7,7 +7,7 @@
                 {{ end }}
             </ul>
             <ul class="copyright">
-                <li>&copy; {{ (now | time.In "America/Los_Angeles").Year }} Alan Solidum</li>
+                <li>&copy; {{ (now | time.In "America/Los_Angeles").Year }} {{ .Site.Params.Footer.copyright }}</li>
                 {{ range .Site.Params.Footer.quicklinks}}
                 <li>{{ .text }} <a href="{{ .url | safeHTML }}">{{ .alt }}</a></li>
                 {{ end }}

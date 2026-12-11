@@ -168,7 +168,7 @@ unsafe= true
   # Footer section
   [params.footer]
     enable = true
-    copyright = "2022 AlanSolidum.com"
+    copyright = "Alan Solidum"
 
     # Uses font awesome icons
     [[params.footer.social]]
