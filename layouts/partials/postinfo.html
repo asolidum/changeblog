@@ -31,6 +31,8 @@
         {{ range .Params.tag }}
             <a href="/tag/{{ . | urlize }}">{{ . }}</a> 
         {{ end }}
-        {{ partial "donate.html" }}       
+        <br>
+        <br>
+        {{ partial "donate.html" }}
     </div>
 {{ end }}
