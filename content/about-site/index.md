@@ -7,14 +7,15 @@ date: 2021-06-01T16:29:18-07:00
 draft: false
 aliases: "debug"
 ---
+This site has evolved over time to optimize for speed, maintainability, and zero-cost hosting:
 
-Back in the day, this site used to be [Wordpress][wordpress.link] running on [Dreamhost][dreamhost.link] servers. It was then converted to [Jekyll][jekyll.link] running on [Github Pages][github.link] with images served by [Flickr][flickr.link].  Recently, it has upgraded to [Hugo][hugo.link] running on [Gitlab Pages][gitlab.link].
+1. **[WordPress][wordpress.link] [(DreamHost)][dreamhost.link]:** The original iteration of the site.
 
-By moving away from Wordpress, this site is noticeably faster, more secure and free to host.  I would highly recommend static site generators (SSG) for any developer interested in putting up a site.
+2. **[Jekyll][jekyll.link] ([GitHub Pages][github.link] + [Flickr][flickr.link]):** Migrated to a static site generator to eliminate hosting costs and achieve a massive performance boost.
 
-## The Stack Trace
-### Hugo
-{{< hugo_specs >}}
+3. **[Hugo][hugo.link] ([GitLab Pages][gitlab.link]):** Currently built using [Hugo][hugo.link], an ultra-fast static site generator written in Go, styled with a customized version of the [Forty][forty.link] theme.
+
+I would highly recommend static site generators (SSG) for any developer interested in putting up a site.
 
 [wordpress.link]: https://wordpress.com
 [dreamhost.link]: https://www.dreamhost.com
@@ -24,3 +25,8 @@ By moving away from Wordpress, this site is noticeably faster, more secure and f
 [gitlab.link]: https://gohugo.io/hosting-and-deployment/hosting-on-gitlab
 [flickr.link]: https://www.flickr.com
 [forty.link]: https://themes.gohugo.io/forty
+
+## The Stack Trace
+### Hugo
+{{< hugo_specs >}}
+<br>
