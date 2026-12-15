@@ -1,4 +1,6 @@
 <div>Version: {{ hugo.Version}}</div>
+{{ if not hugo.IsProduction }}
 <div>Hash: {{ hugo.CommitHash }}</div>
 <div>Build: {{ hugo.BuildDate }}</div>
+{{ end }}
 <div>Env: {{ hugo.Environment }}</div>
