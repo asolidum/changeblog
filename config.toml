@@ -35,7 +35,7 @@ unsafe= true
 
   # Provide your metadata here.
   name = "Alan Solidum"
-  description = "I build real-time computer vision & perception systems, edge-to-cloud."
+  description = "My virtual lab notebook for small experiments, automations, data analysis, and physical builds. Check here to see what I'm tinkering on."
   # Enter your code to enable Google tracking
   googleOptimize = "OPT-M9N3CHM"
   googleTagManager = "GTM-MGZHSC"
@@ -46,7 +46,7 @@ unsafe= true
   favicon    = "img/favicon.png"
 
   # Just a custom image variable, please define it in .md files for content.
-  image = ""
+  image = "img/social_card.jpg"
 
   # 404 error customization
   [params.error404]
