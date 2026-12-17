@@ -33,6 +33,7 @@ unsafe= true
   # Provide your metadata here.
   name = "Alan Solidum"
   description = "My virtual lab notebook for small experiments, automations, data analysis, and physical builds. Check here to see what I'm tinkering on."
+  cloudflareAnalyticsToken = "9378231d1a77461d84deb587e68d6d38"
 
   # Link custom assets relative to /static
   custom_css = [ "custom.css" ]
