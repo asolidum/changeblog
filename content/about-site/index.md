@@ -29,4 +29,3 @@ I would highly recommend static site generators (SSG) for any developer interest
 ## The Stack Trace
 ### Hugo
 {{< hugo_specs >}}
-<br>
