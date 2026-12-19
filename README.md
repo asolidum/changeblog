@@ -135,11 +135,76 @@ To compile the static site into your local `public/` folder without starting the
 
 ## ✍️ Creating New Content
 
-To create a new blog post using the default archetype:
+Adding new content involves creating a new blog post and social link cards
+
+### 1. To create a new blog post using the default archetype:
 
 ```bash
 hugo new posts/my-new-post.md
 ```
+
+### 2. Previewing Social Link Cards Locally (Open Graph & X/Twitter)
+
+Social crawlers (Facebook, X/Twitter, LinkedIn, Slack) cannot access `http://localhost:1314` directly. To preview how your Open Graph (`og:*`) and X/Twitter Card tags render before deploying, expose your local Hugo server over a temporary public HTTPS tunnel using either **Cloudflare Tunnel** (`cloudflared`) or **ngrok**.
+
+> **Important:** Always pass `--baseURL <TUNNEL_HTTPS_URL>/ --appendPort=false` when starting `hugo server` so `og:image` and `og:url` resolve to the public tunnel URL instead of `localhost`.
+
+---
+
+#### Option 1: ngrok Tunnel (Recommended)
+
+1. **One-time auth setup:** Add your free authtoken from the [ngrok Dashboard](https://dashboard.ngrok.com/get-started/your-authtoken):
+   ```bash
+   ngrok config add-authtoken <YOUR_AUTHTOKEN>
+   ```
+
+2. **Start the ngrok tunnel** in Terminal 1:
+   ```bash
+   ngrok http 1314
+   ```
+   Copy the `https://<id>.ngrok-free.app` forwarding URL from the terminal dashboard.
+
+3. **Start Hugo with the tunnel URL** in Terminal 2:
+   ```powershell
+   docker run --rm --entrypoint="" -p 1314:1314 -v "${PWD}:/src" -w /src changeblog hugo server --bind 0.0.0.0 -p 1314 --appendPort=false -D --baseURL https://<id>.ngrok-free.app/
+   ```
+   *(If running Hugo natively without Docker: `hugo server -p 1314 --appendPort=false -D --baseURL https://<id>.ngrok-free.app/`)*
+
+---
+
+#### Option 2: Cloudflare Quick Tunnel
+
+Cloudflare Quick Tunnels require no account or auth token and do not display a browser warning interstitial to social scrapers.
+
+1. **Start the Cloudflare tunnel** in Terminal 1:
+   ```bash
+   cloudflared tunnel --url http://localhost:1314
+   ```
+   Copy the generated `https://<random-subdomain>.trycloudflare.com` URL from the terminal output.
+
+2. **Start Hugo with the tunnel URL** in Terminal 2:
+   ```powershell
+   docker run --rm --entrypoint="" -p 1314:1314 -v "${PWD}:/src" -w /src changeblog hugo server --appendPort=false -D --bind 0.0.0.0 -p 1314 --baseURL https://<random-subdomain>.trycloudflare.com/
+   ```
+   *(If running Hugo natively without Docker: `hugo server -p 1314 --appendPort=false -D --baseURL https://<random-subdomain>.trycloudflare.com/`)*
+
+### 3. Verifying Link Previews
+
+Before testing in external tools, open your tunnel URL in a browser, view page source (`Ctrl+U`), and confirm `<meta property="og:image" content="https://...">` uses your HTTPS tunnel domain and loads without a `404`.
+
+#### Facebook
+1. Open the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/).
+2. Paste your full tunnel page URL (e.g., `https://<tunnel-domain>/posts/<post-slug>/`) and click **Debug**.
+3. Verify that `og:title`, `og:description`, and the `og:image` preview card render properly.
+4. If you edit your `<head>` tags or front matter, click **Scrape Again** to bust Facebook's cache.
+
+#### X (Twitter)
+1. Log into [x.com](https://x.com) and open the post composer (no need to publish).
+2. Paste your tunnel URL into the draft post text box and wait a few seconds for X to fetch the card metadata.
+3. Confirm the `summary_large_image` card displays your title, summary, and banner image.
+4. Alternatively, paste the tunnel URL into a multi-platform previewer such as [OpenGraph.xyz](https://www.opengraph.xyz/) or [MetaTags.io](https://metatags.io/) to inspect X, Facebook, and LinkedIn cards side by side.
+
+### 4. Publishing  
 
 Edit the generated file in `content/posts/my-new-post.md`. Once you are ready to publish, make sure to update the front matter to set `draft: false`.
 
